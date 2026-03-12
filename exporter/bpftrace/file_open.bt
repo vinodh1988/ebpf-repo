@@ -1,0 +1,12 @@
+#!/usr/bin/env bpftrace
+
+tracepoint:syscalls:sys_enter_openat
+{
+  @opens[comm] = count();
+}
+
+interval:s:5
+{
+  print(@opens);
+  clear(@opens);
+}
